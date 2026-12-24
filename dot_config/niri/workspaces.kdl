@@ -35,7 +35,8 @@ window-rule {
 }
 
 window-rule {
-    match title="v2rayN"
+    match app-id="clash-verge"
+    match app-id="AmneziaVPN"
     open-on-workspace "utils"
 }
 

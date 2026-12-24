@@ -2,50 +2,38 @@ window-rule {
     geometry-corner-radius 10
     clip-to-geometry true
     open-focused true
+    tiled-state true
 }
+
 
 window-rule {
     match is-focused=true
-    
     focus-ring { 
         off
-        width 0.5
-        //active-color "#000000FF"
-        active-color "#000000B3"
     }
+
     border {
         on
         width 1
-        //active-color "#525354"
-        active-color "#4A4A4E"
-        //active-color "#353639"
-        //active-gradient from="#738696" to="#8993a0"
-        //active-gradient from="#616161" to="#888888" angle=300
+        active-color "#444447"
     }
     shadow {
         on
-        softness 40
-        spread 0
-        offset x=0 y=20
-        color "#000000B3"
+        softness 5
+        spread -1
+        offset x=0 y=4
+        color "#00000099"
     }
 }
 
 window-rule {
     match is-focused=false
-
     shadow {
         on
-        softness 30
-        spread 0
-        offset x=0 y=20
-        color "#00000028"
-
-        //off
-        //softness 0
-        //spread 1
-        //color "#000000FF"
-        //offset x=0 y=0
+        softness 5
+        spread -1
+        offset x=0 y=4
+        color "#00000066"
     }
     focus-ring {
         off
@@ -53,8 +41,8 @@ window-rule {
     border {
         on
         width 1
-        active-color "#28292d"
-        inactive-color "#28292d"
+        active-color "#404043"
+        inactive-color "#404043"
     }
 }
 
@@ -98,16 +86,10 @@ window-rule {
     match app-id="org.pulseaudio.pavucontrol"
     match app-id="org.gnome.Settings.GlobalShortcutsProvider"
     match app-id="zenity"
-    match app-id=r#"^dev\.zed\.Zed$"#
+    match app-id="org.gnome.NautilusPreviewer"
+    match app-id="com.flectar.mail"
     match app-id="net.trowell.typesetter"
     match app-id="io.github.sepehr_rs.Sudoku"
-
-   // background-effect {
-   //   blur true
-   //   xray true
-   //   saturation 1
-   //   noise 0.01
-   //}
 
     border {
         off
@@ -115,53 +97,24 @@ window-rule {
 }
 
 window-rule {
-    match app-id="jetbrains-pycharm-ce"
+    match app-id="com.flectar.mail"
     geometry-corner-radius 0
     border {
         off
     }
-}
-window-rule {
-    match app-id="ONLYOFFICE"
-    geometry-corner-radius 10
-    border {
-        off
-    }
-}
-
-window-rule {
-    match app-id="Alacritty"
-
-    background-effect {
-        blur true
-        xray true
-        saturation 1
-        noise 0.01
-    }
-
-}
-
-window-rule {
-    match app-id="dev.zed.Zed"
-    geometry-corner-radius 10
 }
 
 window-rule {
     open-floating true
 
     match app-id=r#"^firefox$"# title="^Picture-in-Picture$"
-    match app-id="AmneziaVPN$"
     //match app-id="org.gnome.clocks"
     //match app-id="org.gnome.Calculator"
     match app-id="org.gnome.NautilusPreviewer"
     match app-id="org.gnome.Showtime"
-    //match app-id="org.gnome.Calendar"
-    //match app-id="org.gnome.Weather"
-    //match app-id="org.altlinux.Tuner"
-    match app-id="pavucontrol"   
-    match app-id="blueman-manager"
-    //match app-id=r#"^io\.missioncenter\.MissionCenter$"#
-    match app-id="nm-connection-editor"
+    //match app-id="pavucontrol"   
+    //match app-id="blueman-manager"
+    //match app-id="nm-connection-editor"
     //match app-id=r#"^org\.telegram\.desktop$"# title="^Media viewer$"
     //match app-id=r#"^org\.gnome\.Nautilus$"#
 }
@@ -195,56 +148,16 @@ window-rule {
 }
 
 layer-rule {
-    match namespace="^launcher$"
-    shadow {
-        on
-        softness 50
-        spread 10
-        color "#00000090" 
-        offset x=0 y=0
-    }
-}
-
-layer-rule {
-    match namespace="vicinae"
-    geometry-corner-radius 10
-    
-    shadow {
-        on
-        softness 40
-        spread 0
-        offset x=0 y=20
-        color "#000000B3"
-    }
-    background-effect {
-        blur true
-        xray false
-        noise 0.01
-        saturation 1
-    }
-}
-
-layer-rule {
-    match namespace="swayosd"
-    geometry-corner-radius 18
-    shadow {
-        on
-        softness 10
-        spread 2
-        color "#00000056"
-        offset x=0 y=6
-    }
-    background-effect {
-        blur true
-        xray false
-        saturation 1
-        noise 0.01
-    }
-}
-
-
-layer-rule {
     match namespace="^wallpaper$"
+    // nshell's wallpaper
+    match namespace="^nshell-wallpaper$"
     place-within-backdrop true
 }
 
+
+layer-rule {
+    match namespace="^nshell-"
+    background-effect {
+        xray false
+    }
+}

@@ -16,12 +16,12 @@ layout {
         off
     }
 
-    gaps 12
+    gaps 14
     struts {
-        left 0
-        right 0
+        left -5
+        right -5
         top -5
-        bottom -5 
+        bottom -5
     }
 }
 

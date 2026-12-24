@@ -1,4 +1,5 @@
 include "binds.kdl"
+include "nshell-bindings.kdl"
 include "workspaces.kdl"
 include "rules.kdl"
 include "outputs.kdl"
@@ -15,6 +16,7 @@ debug {
 
 environment {
     ELECTRON_OZONE_PLATFORM_HINT "wayland"
+    QT_QPA_PLATFORMTHEME "xdgdesktopportal"
 }
 
 gestures {
@@ -24,7 +26,7 @@ gestures {
 }
 
 overview {
-    zoom 0.2
+    zoom 0.23
     backdrop-color "353540"
     workspace-shadow {
         off

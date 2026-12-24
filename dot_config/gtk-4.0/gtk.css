@@ -31,24 +31,51 @@ dialog.alert .response-area {
 @define-color accent_color @accent_bg_color;
 
 
-/* GTK-4 window*/
+window.background:not(.ssd-frame) {
+  border-radius: 10px;
+  outline: 1px solid rgba(255, 255, 255, 0.14);
+  outline-offset: -1px;
+  box-shadow: none;
+}
+
+window.background:not(.ssd-frame):backdrop {
+  outline: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+window.background.maximized:not(.ssd-frame),
+window.background.fullscreen:not(.ssd-frame),
+window.background.maximized:not(.ssd-frame):backdrop,
+window.background.fullscreen:not(.ssd-frame):backdrop {
+  border-radius: 0;
+  outline: none;
+}
+
+/*
 window.csd:not(.ssd-frame):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left) {
   outline: 1px solid rgba(255, 255, 255, 0.12);
   outline-offset: -1px;
+  box-shadow: none; 
+  /*
   box-shadow:
     0 3px 3px 0 rgba(0, 0, 0, 0.3),
     0 8px 8px 0 rgba(0, 0, 0, 0.25),
     0 10px 20px 0 rgba(0, 0, 0, 0.2);
+  * /
 }
 
 window.csd:not(.ssd-frame):not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left):backdrop {
   outline: 1px solid rgba(255, 255, 255, 0.09);
   outline-offset: -1px;
+  box-shadow: none; 
+  /*
   box-shadow:
     0 4px 4px 0 rgba(0, 0, 0, 0.2),
     0 8px 8px 0 rgba(0, 0, 0, 0.15),
     0 10px 20px 0 rgba(0, 0, 0, 0.15);
+  * /
 }
+
+*/
 
 /* GTK-4 titlebar for xwayland windows */
 window.csd.ssd-frame:not(.maximized):not(.fullscreen):not(.tiled):not(.tiled-top):not(.tiled-right):not(.tiled-bottom):not(.tiled-left) headerbar.titlebar.default-decoration {
@@ -91,11 +118,8 @@ window.csd.ssd-frame.tiled headerbar.titlebar.default-decoration,
 window.csd.ssd-frame.tiled-top headerbar.titlebar.default-decoration,
 window.csd.ssd-frame.tiled-right headerbar.titlebar.default-decoration,
 window.csd.ssd-frame.tiled-bottom headerbar.titlebar.default-decoration,
-window.csd.ssd-frame.tiled-left headerbar.titlebar.default-decoration,
-window.tiled-right,
-window.tiled-left,
-window.tiled-top,
-window.tiled-bottom  {
+window.csd.ssd-frame.tiled-left headerbar.titlebar.default-decoration
+{
   border-radius: 0;
   outline: none;
   border: none;
@@ -123,13 +147,14 @@ windowcontrols button {
 
 popover > contents,
 popover > arrow {
-  border: 1px solid rgb(65, 65, 65);
-  background: rgba(62, 62, 65, 1);
+  border: 1px solid rgb(70, 70, 74);
+  /*background: rgba(62, 62, 65, 1);*/
 }
 
 popover > contents,
 toast {
   box-shadow:
+    0 0px 4px rgba(0, 0, 0, 0.3),
     0 2px 2px rgba(0, 0, 0, 0.3),
     0 4px 4px rgba(0, 0, 0, 0.2),
     0 6px 10px rgba(0, 0, 0, 0.15);
@@ -160,3 +185,17 @@ tooltip label {
     0 3px 6px rgba(0, 0, 0, 0.2);
 }
 
+
+window.nautilus-window,
+window.nautilus-window .sidebar-pane {
+  background: transparent;
+}
+
+window.nautilus-window .sidebar-pane {
+  background-color: rgba(46, 46, 50, 0.85);
+  backdrop-filter: blur(20px);
+}
+
+window.nautilus-window .content-pane {
+  background-color: var(--window-bg-color);
+}

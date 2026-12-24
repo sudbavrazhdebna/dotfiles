@@ -26,7 +26,7 @@ tooltip.csd decoration:backdrop {
 
 menu,
 popover {
-  border: 1px solid rgb(68, 68, 70);
+  border: 1px solid rgb(70, 70, 74);
   /*background: rgba(40, 41, 45, 1);*/
 }
 menu,
@@ -37,8 +37,8 @@ menu,
 
 popover {
   box-shadow:
-    0 2px 3px rgba(0, 0, 0, 0.2),
-    0 2px 6px rgba(0, 0, 0, 0.15);
+    0 2px 4px rgba(0, 0, 0, 0.25),
+    0 2px 10px rgba(0, 0, 0, 0.15);
 }
 
 window.popup.csd decoration {
@@ -52,8 +52,7 @@ headerbar.titlebar {
   min-height: 40px;
 }
 
-headerbar.default-decoration button.titlebutton,
-.titlebar.default-decoration button.titlebutton {
+button.titlebutton {
   min-width: 22px;
   min-height: 22px;
   padding: 0;
@@ -61,6 +60,7 @@ headerbar.default-decoration button.titlebutton,
   margin: 0 3px;
 }
 
+/*
 decoration {
   transition: none;  
   box-shadow: 
@@ -107,4 +107,17 @@ filechooser stack.view treeview.view:not(:selected):not(:hover) {
 }
 filechooser stack.view:dir(ltr) {
   border-radius: 0 0 15px 0;
+}
+
+*/
+decoration,
+decoration:backdrop,
+window.csd:not(.popup) > decoration,
+window.csd:not(.popup) > decoration:backdrop,
+window.solid-csd > decoration {
+  box-shadow: none;
+  border-radius: 0px;
+}
+messagedialog{
+  border-radius: 0px;
 }

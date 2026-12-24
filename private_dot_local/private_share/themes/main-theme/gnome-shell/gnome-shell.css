@@ -20,7 +20,7 @@
 }
 
 .panel-button {
-  -natural-hpadding: 10px;
+  -natural-hpadding: 14px;
   -minimum-hpadding: 2px;
 }
 .panel-button .system-status-icon {
@@ -29,10 +29,7 @@
 #panel {
   background-color: transparent;
 }
-#panel .panel-status-indicators-box,
-#panel .panel-status-menu-box {
-  spacing: 12px;
-}
+
 #panel .panel-button .system-status-icon StLabel {
   min-width: 22px;
   text-align: center;

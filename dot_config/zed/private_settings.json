@@ -1,4 +1,7 @@
 {
+ "toolbar": {
+  "selections_menu": true
+ },
  "theme": "One Dark Pro",
  "cli_default_open_behavior": "existing_window",
 	"outline_panel": {
@@ -15,7 +18,7 @@
 	"git_panel": {
 		"dock": "left",
 	},
-	"window_decorations": "server",
+	"window_decorations": "client",
 	"icon_theme":         "Colored Zed Icons Theme Dark",
 	"tabs": {
 		"git_status": true,
@@ -37,7 +40,7 @@
   "One Dark Pro": {
     "title_bar.background": "#21252b",
     "title_bar.inactive_background": "#1e2127",
-    "border": "#404042",
+    "border": "#404043",
     }
 	},
 }
